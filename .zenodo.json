@@ -1,0 +1,27 @@
+{
+  "title": "Universal All-k D-Flow Phase Transitions, Kelley-Meka U^{2,r} and Entropic U^4 Finite Cores, and Triple-Crown 4a-4c Scope Gates in Zero-Mathlib Lean 4.36.0",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "description": "Self-contained zero-Mathlib Lean 4.36.0 five-pillar formalization suite (64 audited theorems, 47 choice-free, 8 zero-axiom) and AMS-LaTeX monograph covering universal all-k D-flow first-drop phase transitions at D = spf(k), pure-kernel Bellman-Ford closures beta_3(3)=1/2, beta_3(4..8)=4/9, beta_4(2..3)=2/3, finite-group Kelley-Meka U^{2,r} norms and Z/12Z separation, log-free integer entropic U^4 core and all-prime p>=5 symmetric 3-cocycle integration vs char-2/3 obstructions, universal (B,k,w) Sarkozy locality obstruction, exact EHPS optimum and powering certificates, and unified Collatz-Wielandt 4a/4b/4c transfer operators with sub-2 obstructions and finite-dimensional escapes. Not peer reviewed; Erdos #142, Erdos #3, and exact 4a/4b/4c constants remain open worldwide.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Erdos Problem 142",
+    "D-flow density",
+    "Kelley-Meka U^{2,r} norm",
+    "Gowers U^4 inverse theorem",
+    "Sarkozy 4b",
+    "Behrend 4c",
+    "Lean 4",
+    "Formal Verification"
+  ],
+  "notes": "Preprint and formal verification repository; not peer reviewed. Directed and reviewed by Alexander Stephen Donahue with AI assistance in proof drafting, Lean 4 formalization, and typesetting; independently verified via Lean 4.36.0, leanchecker --fresh, and an AST-audited zero-float Python oracle."
+}

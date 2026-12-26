@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization or monograph, please cite it as below."
+type: software
+title: "Universal All-k D-Flow Phase Transitions, Kelley-Meka U^{2,r} and Entropic U^4 Finite Cores, and Triple-Crown 4a-4c Scope Gates in Zero-Mathlib Lean 4.36.0"
+version: "1.0.0"
+date-released: "2026-12-26"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-dflow-leng-milicevic-green-peluse-and-4c-scope-gates"
+url: "https://0thernes.art"
+license: "Apache-2.0"
+keywords:
+  - "Erdos Problem 142"
+  - "D-flow density"
+  - "Kelley-Meka uniformity norm"
+  - "Gowers U4 inverse theorem"
+  - "Sarkozy locality obstruction"
+  - "Behrend 4c construction"
+  - "Collatz-Wielandt transfer operator"
+  - "Lean 4 formal verification"

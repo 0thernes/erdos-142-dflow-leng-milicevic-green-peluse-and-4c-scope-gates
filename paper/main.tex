@@ -1,0 +1,524 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\hbadness=10000
+\allowdisplaybreaks
+
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\newcommand{\code}[1]{{\ttfamily #1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\spf}{\operatorname{spf}}
+
+\title[All-$k$ $D$-Flow Phase Transitions, $U^{2,r}$/$U^4$ Cores, and $4\mathrm{a}$--$4\mathrm{c}$ Scope Gates]{%
+Universal All-\texorpdfstring{\lowercase{$k$}}{k} \texorpdfstring{$D$}{D}-Flow Phase Transitions,
+Kelley--Meka \texorpdfstring{$U^{2,\lowercase{r}}$}{U(2,r)} and Entropic \texorpdfstring{$U^4$}{U4}
+Finite Cores, and Triple-Crown \texorpdfstring{$4\lowercase{\mathrm{a}}$--$4\lowercase{\mathrm{c}}$}{4a-4c}
+Scope Gates in Zero-Mathlib Lean~4.36.0}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Status: Preprint; \textbf{not peer reviewed}.
+Code and formalization archive:
+\href{https://github.com/0thernes/erdos-142-dflow-leng-milicevic-green-peluse-and-4c-scope-gates}{\texttt{github.com/0thernes/erdos-142-dflow-leng-milicevic-green-peluse-and-4c-scope-gates}}.}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 05D10, 68V20, 94A17}
+\keywords{Erd\H{o}s Problem \#142, $D$-flow density, Kelley--Meka $U^{2,r}$ uniformity norms,
+Gowers $U^4$ inverse theorem, S\'ark\"ozy locality obstruction, Behrend $4\mathrm{c}$ construction,
+Collatz--Wielandt transfer operators, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization suite
+(\code{Wave9Crowns}) comprising five structurally orthogonal mathematical pillars
+connected to Erd\H{o}s Problem~\#142 and the Tao optimization Triple Crown
+(\code{4a} cap sets, \code{4b} S\'ark\"ozy square-difference-free sets, and
+\code{4c} Behrend three-term progression lower bounds).
+First, we establish a universal all-$k$ $D$-flow first-drop phase transition:
+for every $k \ge 3$, the periodic $D$-safe density constant $\beta_k(D)$ equals
+$(k-1)/k$ throughout $1 \le D < \spf(k)$ and drops quantitatively below $(k-1)/k$
+at $D \ge \spf(k)$ uniformly over all periods $P \ge 1$; we also close the exact
+values $\beta_3(3)=1/2$, $\beta_3(4)=\dots=\beta_3(8)=4/9$, and
+$\beta_4(2)=\beta_4(3)=2/3$ via pure-kernel Bellman--Ford duals, together with
+single-$D$ buffer scale interpolation, direction-sparsity transfer over $\F_p^m$,
+and an integer-cleared $k=3$ alteration cube bound $27 D \tau \beta^2 \ge 4\delta^3$.
+Second, motivated by Leng and Mili\'cevi\'c (\code{arXiv:2612.23392}), we formalize
+finite-group Kelley--Meka $U^{2,r}$ norms, their integer H\"older and log-convexity
+tower, odd-order $3$-AP control, a Fourier-free dependent-random-choice multi-shift
+dense fiber inverse, and an exact zero-axiom separation witness in $\Z/12\Z$
+simultaneously tying $U^2$ ($E_2=73$) and $U^{2,3}$ ($E_3=253$) while strictly
+separating $U^{2,4}$ ($985 < 1009$).
+Third, motivated by Green and Peluse (\code{arXiv:2612.13906}), we prove a log-free
+pure-integer log-sum inequality, Gibbs and subadditivity bounds, deterministic fiber
+conditioning, and exact all-prime $p \ge 5$ symmetric $3$-cocycle cubic integration
+contrasted against zero-axiom characteristic-$2$ and characteristic-$3$ obstructions.
+Fourth and fifth, we prove a universal all-$(B,k,w)$ S\'ark\"ozy locality obstruction,
+exact algebraic optimality $A(k) \le \tfrac12 - \tfrac{1}{\sqrt{24}}$ and rational
+powering brackets for two-band EHPS ($6959/23520$, $C<2.65099$) and mixed-even
+2D ($127/448$, $C<2.697162$) constructions, a unified Collatz--Wielandt transfer engine
+instantiated across \code{4a}/\code{4b}/\code{4c}, sharp rank-1 and half-capacity
+sub-$2$ obstructions, and strict carry-coupled ($8>4$) and paraboloid cap ($9>8$)
+escape witnesses. All 64 audited declarations compile with \code{autoImplicit = false},
+\code{warningAsError = true}, zero \code{sorry}, zero \code{native\_decide}, strict
+standard-axiom hygiene (47 choice-free, 8 zero-axiom), and independent
+\code{leanchecker --fresh} and AST-audited zero-float Python oracle replay.
+Erd\H{o}s Problem~\#142, Erd\H{o}s Problem~\#3, and the exact asymptotic constants
+of \code{4a}, \code{4b}, and \code{4c} remain open worldwide.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of
+a subset of $\{1,\dots,N\}$ containing no $k$-term arithmetic progression ($k$-AP),
+and in particular whether $r_k(N) = o(N / \log N)$ for every $k \ge 3$
+\cite{ErdosTuran1936,Szemeredi1975}. Dramatic progress in 2023--2026---starting with
+Kelley--Meka's quasipolynomial bound for $r_3(N)$ \cite{KelleyMeka2023,BloomSisask2023}
+and continuing through December~2026 breakthroughs by Leng--Mili\'cevi\'c on inverse
+theorems for Kelley--Meka $U^{2,r}$ uniformity norms \cite{LengMilicevic2026} and by
+Green--Peluse on polynomial inverse theorems for the $U^4(\F_p^n)$-norm
+\cite{GreenPeluse2026}---has sharpened both upper-bound machinery and the competitive
+lower-bound benchmarks catalogued in the Tao optimization repository
+\cite{TaoOpt2026,Donahue2026Records,Donahue2026Wave4}.
+
+This monograph delivers a single, zero-Mathlib Lean~4.36.0 repository
+(\code{Wave9Crowns}) organized around five mutually disjoint formal pillars plus a
+Palomar Comparator target/solution pair (\code{Challenge.lean} / \code{Solution.lean})
+and a full axiom audit (\code{VerifyAxioms.lean}).
+
+\subsection{Explicit Epistemic Boundaries}
+In strict adherence to reproducible verification standards, we delineate what is
+proved unconditionally here from what remains open:
+\begin{enumerate}
+\item \textbf{Unconditional kernel-checked theorems:} Every theorem in Sections~2--6
+  not explicitly tagged \code{REDUCTION\_ONLY} is machine-checked in Lean~4.36.0
+  against pure \code{Init} (zero Mathlib), with zero \code{sorry}, zero \code{admit},
+  zero \code{native\_decide}, and axioms strictly contained in
+  \code{\{propext, Classical.choice, Quot.sound\}}.
+\item \textbf{Tagged reductions (\code{REDUCTION\_ONLY}):} The two cross-scale glue
+  theorems \code{green\_peluse\_u4\_polynomial\_inverse\_reduction} and
+  \code{erdos142\_dflow\_summability\_reduction} formally verify implication schemas
+  whose upstream analytic hypotheses are \emph{not} formalized here.
+\item \textbf{Open problems unchanged:} None of Erd\H{o}s Problem~\#142 (\$10{,}000),
+  Erd\H{o}s Problem~\#3 (\$5{,}000), or the exact asymptotic constants for \code{4a},
+  \code{4b}, and \code{4c} are resolved by this work ($0 / 2{,}000$ grand Mega-Atlas
+  problems retired); all remain open worldwide.
+\item \textbf{Peer review and AI disclosure:} This preprint is \textbf{not peer reviewed}.
+  The author directed problem selection, mathematical architecture, verification gates,
+  and publication review with AI assistance in proof drafting, Lean~4 formalization,
+  and typesetting; every formal claim was independently verified by the Lean~4.36.0
+  kernel, \code{leanchecker --fresh}, and a zero-float Python oracle.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Architecture of the Zero-Mathlib Lean~4.36.0 \code{Wave9Crowns} Suite.}
+\label{tab:arch}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{9.4cm}@{}}
+\toprule
+Module & Scope & Headline Formal Results \\
+\midrule
+\code{Core.lean} & Elementary core & Cauchy--Schwarz, AM--GM, $\spf$, Bezout, \code{allPow2}, \code{fastPowFuel} \\
+\code{DFlowAllK...} & Pillar~1 ($D$-Flow) & All-$k$ $\spf(k)$ phase transition; $\beta_3(3)=\tfrac12$, $\beta_3(4..8)=\tfrac49$, $\beta_4(2..3)=\tfrac23$ \\
+\code{LengMilicevic...} & Pillar~2 ($U^{2,r}$) & Grid identity, H\"older tower, $3$-AP control, fiber inverse, $\Z/12\Z$ split \\
+\code{GreenPeluse...} & Pillar~3 ($U^4$ Core) & Integer log-sum, Gibbs, fiber conditioning, $p\ge 5$ cubic, char-$2$/$3$ \\
+\code{TripleCrown...} & Pillar~4 (Gates) & All-$(B,k,w)$ $4\mathrm{b}$ obstruction, EHPS optimum, $6959/23520$, $127/448$ \\
+\code{Behrend4c...} & Pillar~5 ($4\mathrm{c}$ Escape) & Unified Collatz--Wielandt, rank-1/half sub-$2$ blocks, $8>4$, $9>8$ \\
+\code{GrandBridge...} & Controls \& Bridge & Non-vacuity, adversarial tightness controls, \code{REDUCTION\_ONLY} bridges \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Pillar 1: Universal All-\texorpdfstring{$k$}{k} \texorpdfstring{$D$}{D}-Flow Phase Transitions and Exact Dual Closures}
+
+A binary word $w : \N \to \mathrm{Bool}$ is \emph{$D$-safe for $k$-APs and $P$-periodic}
+(\code{DSafePeriodic k D P w}) if $P > 0$, $w(t+P) = w(t)$ for all $t \in \N$, and for
+every $t \in \N$ and every step $1 \le d \le D$ there exists $0 \le j < k$ with
+$w(t + j d) = \mathrm{false}$. Let $W_P(w) := \sum_{i=0}^{P-1} \mathbf{1}_{w(i)=\mathrm{true}}$
+denote its period weight and $\beta_k(D) := \sup_{P,w} W_P(w)/P$ the $D$-flow density constant.
+
+\subsection{Scale Interpolation and Single-\texorpdfstring{$D$}{D} Buffer Transfer}
+\begin{theorem}[Scale Interpolation and Single-$D$ Buffer Transfer]
+\label{thm:dflow-transfer}
+Let $k \ge 2$, $D \ge 1$, and $N \ge 1$.
+\begin{enumerate}
+\item (\code{dflow\_periodic\_window\_avg\_lower}) If $N \le (k-1)(D+1)$ and
+  \code{DSafePeriodic k D P w}, then there exists a shift $s < P$ whose length-$N$
+  window $A_s(i) = w(i+s)$ is $k$-AP-free on $[0,N-1]$ and satisfies
+  $N \cdot W_P(w) \le P \cdot |A_s|$.
+\item (\code{dflow\_universal\_single\_D\_buffer\_upper}) For any $k$-AP-free subset
+  $A \subseteq [0,N-1]$, the $(N+D)$-periodic word obtained by appending a single
+  zero-buffer of length $D$ (independent of $k$) satisfies
+  \code{DSafePeriodic k D (N + D)} with weight $|A|$. Consequently, any periodic
+  upper bound $Q \cdot W_P(w) \le P_{\mathrm{num}} \cdot P$ transfers directly to
+  $Q \cdot |A| \le P_{\mathrm{num}} \cdot (N + D)$ (\code{dflow\_scale\_interpolation\_exact}).
+\item (\code{dflow\_erdos3\_dyadic\_equivalence\_bridge}) For any globally $k$-AP-free
+  set $S \subseteq \N$ and dyadic $D$-flow bounds $Q \cdot W_P(w) \le \mathrm{num}(j) \cdot P$
+  at horizon $D = 2^j$ ($0 \le j < J$), every dyadic shell satisfies
+  $Q \cdot |S \cap [2^j, 2^{j+1})| \le 2\,\mathrm{num}(j)\,2^j$ and
+  \[
+    Q \sum_{j=0}^{J-1} 2^{J-1-j}\,|S \cap [2^j, 2^{j+1})|
+    \;\le\; 2^J \sum_{j=0}^{J-1} \mathrm{num}(j).
+  \]
+\end{enumerate}
+\end{theorem}
+The key observation in~(2) is wrap-freedom: if $r_j = (t + j d) \bmod (N+D) < N$
+for all $0 \le j < k$ and $1 \le d \le D$, then $r_j + d < N + D$ prevents modular
+wrap-around at every step, forcing $r_j = r_0 + j d < N$ for all $j < k$ and
+contradicting $k$-AP-freeness of $A$.
+
+\subsection{Universal All-\texorpdfstring{$k$}{k} First-Drop Phase Transition at \texorpdfstring{$D = \spf(k)$}{D = spf(k)}}
+Let $\spf(k)$ denote the smallest prime factor of $k \ge 2$ (\code{Core.spf}).
+\begin{theorem}[Universal All-$k$ $D$-Flow First-Drop Phase Transition]
+\label{thm:dflow-phase}
+For every integer $k \ge 3$ with $q := \spf(k)$:
+\begin{enumerate}
+\item (\code{dflow\_exact\_plateau\_below\_spf}) For every $1 \le D < q$,
+  $\beta_k(D) = (k-1)/k$ identically: every $D$-safe $P$-periodic word obeys
+  $k \cdot W_P(w) \le (k-1) P$, and the $k$-periodic word $w(t) = \mathbf{1}_{t \not\equiv 0 \pmod k}$
+  is $D$-safe with weight $k-1$ because $\gcd(d,k)=1$ for every $1 \le d < q$.
+\item (\code{dflow\_strict\_quantitative\_drop\_at\_spf}) For every $D \ge q$, every
+  period $P \ge 1$, and every \code{DSafePeriodic k D P w}, setting
+  $M := (k-1)q + 1$ and $L := M k + 1 = ((k-1)q + 1) k + 1$,
+  \[
+    k L \cdot W_P(w) \;\le\; \bigl((k-1)L - (k-1)\bigr)\, P,
+  \]
+  so $\beta_k(D) \le \frac{k-1}{k} - \frac{k-1}{k L} < \frac{k-1}{k}$ uniformly across all periods.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+Suppose some length-$L$ window $[t, t + M k]$ contained at most $M$ zeros. Because
+step $d=1 \le D$ forces at least one zero in each of the $M$ disjoint length-$k$ blocks
+$B_r = [t + r k,\, t + (r+1)k - 1]$ ($0 \le r < M$), each $B_r$ has a unique zero at
+offset $p(r) \in \{0,\dots,k-1\}$ and $w(t + M k) = \mathrm{true}$. Applying $d=1$ to
+$[t + r k + p(r) + 1,\, t + r k + p(r) + k]$ forces $p(r+1) \le p(r)$ for all $r < M-1$,
+while applying $d=1$ to $[t + (M-1)k + 1,\, t + M k]$ forces $p(M-1) \ge 1$. Thus
+$p : \{0,\dots,(k-1)q\} \to \{1,\dots,k-1\}$ is non-increasing, so constructive pigeonhole
+(\code{noninc\_plateau\_exists}) yields an index $a$ with $p(a) = p(a+1) = \dots = p(a+q) = c$.
+Inside $B_a \cup \dots \cup B_{a+q}$, every zero satisfies $z \equiv t + c \pmod q$ because
+$q \mid k$. Hence the $k$-AP $x_j = t + a k + c + 1 + j q$ ($0 \le j < k$) has step $q \le D$,
+lies inside $B_a \cup \dots \cup B_{a+q}$, and obeys $x_j \equiv t + c + 1 \not\equiv t + c \pmod q$,
+contradicting $D$-safety. Thus every length-$L$ window contains at least $M+1$ zeros,
+i.e., at most $M(k-1)$ ones; averaging over $t \in [0,P-1]$ proves the claimed bound.
+\end{proof}
+
+\subsection{Direction-Sparsity Transfer, Alteration Gate, and Bellman--Ford Dual Closures}
+We further formalize:
+\begin{itemize}
+\item \textbf{Orbit direction-sparsity over $\F_p^m$} (\code{orbit\_direction\_sparsity\_gate\_all\_k},
+  \code{orbit\_direction\_sparsity\_pigeonhole\_all\_k}): any $k$-AP-free set along
+  scalar multiples $1\le d \le D < p$ of a direction $v$ induces $p$-periodic $D$-safe
+  orbit words, transferring any $D$-flow bound $Q W \le P_{\mathrm{num}} P$ directly to
+  ambient density $Q |A| \le P_{\mathrm{num}} M$.
+\item \textbf{Deterministic alteration pigeonhole and sharp $k=3$ cube bound}
+  (\code{alteration\_gate\_all\_k\_integer\_cleared}, \code{alteration\_gate\_k3\_sharp\_cube\_bound}):
+  if $0 < D$, $0 < \tau$, $\delta \le 3 D \tau$, and every rational sampling rate $q/r \in [0,1]$
+  obeys $q r^2 \delta \le r^3 \beta + q^3 D \tau$, then $4\delta^3 \le 27 D \tau \beta^2$,
+  proved purely in $\N/\Z$ via \code{Nat.sqrt} and the exact cubic discriminant identity
+  \[
+    4 A^3 - 27 B\bigl(q(A - q^2 B)\bigr)^2 \;=\; (A - 3 q^2 B)^2 (4 A - 3 q^2 B).
+  \]
+\item \textbf{Pure-kernel Bellman--Ford potential duals} (\code{bellman\_ford\_potential\_sound}):
+  encoding length-$L=(k-1)D$ De~Bruijn states and checking $Q b + \psi(s') \le P_{\mathrm{num}} + \psi(s)$
+  over all $2^L$ states via structurally recursive \code{allPow2} and $16\times 16$ tables closes
+  three exact plateaus (Table~\ref{tab:dflow-duals}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Exact pure-kernel Bellman--Ford $D$-flow closures and adversarial boundaries.}
+\label{tab:dflow-duals}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.3cm}l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.8cm}l@{}}
+\toprule
+Theorem & Regime & $\beta_k(D)$ & Dual States & Achieving Word ($P$) & Fails \\
+\midrule
+\code{beta3\_D3\_exact\_half} & $k=3,\;D=3$ & $1/2$ & $64$ ($40$ valid) & \code{11000110} ($8$) & $D=4$ \\
+\code{beta3\_D4\_to\_D8\_exact\_four\_ninths} & $k=3,\;4\le D\le 8$ & $4/9$ & $256$ ($106$ valid) & \code{000110110} ($9$) & $D=9$ \\
+\code{beta4\_D2\_and\_D3\_exact\_two\_thirds} & $k=4,\;D\in\{2,3\}$ & $2/3$ & $64$ ($56$ valid) & \code{111001110110} ($12$) & $D=4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Pillar 2: Kelley--Meka and Leng--Mili\'cevi\'c \texorpdfstring{$U^{2,r}$}{U(2,r)} Uniformity Norms}
+
+Motivated by Leng and Mili\'cevi\'c's inverse theorem for Kelley--Meka uniformity
+norms \cite{LengMilicevic2026}, we formalize exact unnormalized $U^{2,r}$ norms on
+any finite abelian group $G = (\{0,\dots,n-1\}, +, -)$ (\code{FinAbGroup n}):
+\[
+  d_f(x) := \sum_{y \in G} f(y)\, f(y+x), \qquad
+  U^{2,r}(G; f) := \sum_{x \in G} d_f(x)^r.
+\]
+\begin{theorem}[Integer $U^{2,r}$ Tower, $3$-AP Control, and Physical-Space Fiber Inverse]
+\label{thm:u2r}
+Let $G$ be a finite abelian group of order $n > 0$ and $f : \{0,\dots,n-1\} \to \N$.
+\begin{enumerate}
+\item (\code{u2r\_grid\_eq\_conv\_power}, \code{u2r\_r1\_eq\_mass\_sq}) The recursive
+  $(2,r)$-grid count equals $U^{2,r}(G; f)$, and $U^{2,1}(G; f) = (\sum_x f(x))^2$.
+\item (\code{u2r\_monotonicity\_holder}) For all $r \ge 1$,
+  $U^{2,1}(G;f)^r \le n^{r-1} U^{2,r}(G;f)$; for all $r \ge 0$,
+  $U^{2,r+1}(G;f)^2 \le U^{2,r}(G;f)\,U^{2,r+2}(G;f)$ (exact log-convexity) and
+  $U^{2,r}(G;f)^2 \le n\, U^{2,2r}(G;f)$.
+\item (\code{u2r\_3ap\_convolution\_control}) On any odd-order cyclic group $\Z/n\Z$,
+  the $3$-AP count $T_3(f) = \sum_{y,d} f(y-d) f(y) f(y+d)$ satisfies
+  \[
+    T_3(f)^2 \;\le\; \Bigl(\sum_x f(x)^2\Bigr)\,U^{2,2}(\Z/n\Z;f),
+    \qquad
+    T_3(f)^{2r} \;\le\; \Bigl(\sum_x f(x)^2\Bigr)^r n^{r-1} U^{2,2r}(\Z/n\Z;f)
+  \]
+  for every $r \ge 1$, proved via three explicit one-variable bijections with zero Fourier analysis.
+\item (\code{leng\_milicevic\_u2r\_combinatorial\_fiber\_inverse}) Whenever $\sum_x f(x) > 0$,
+  there exists an explicit $r$-tuple $y_0,\dots,y_{r-1} \in \operatorname{supp}(f)$ whose
+  common shift-intersection $S(y) := \sum_{x \in G} \prod_{j=0}^{r-1} f(y_j + x)$ obeys
+  \[
+    U^{2,r}(G; f) \;\le\; \Bigl(\sum_{x \in G} f(x)\Bigr)^r \cdot S(y).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Axiom $U^2$/$U^{2,3}$-Tie and $U^{2,4}$-Separation in $\Z/12\Z$]
+\label{thm:u2r-sep}
+(\code{u2r\_strict\_separation\_mod12\_exact}) In $\Z/12\Z$, the subsets
+$A = \{0,1,2,3,5\}$ and $B = \{0,1,2,6,8\}$ satisfy $|A|=|B|=5$,
+$U^{2,1}(A)=U^{2,1}(B)=25$, $U^{2,2}(A)=U^{2,2}(B)=73$ (identical Gowers $U^2$ norm),
+and $U^{2,3}(A)=U^{2,3}(B)=253$, yet strictly separate at $r=4$:
+\[
+  U^{2,4}(\Z/12\Z; \mathbf{1}_A) = 985 \;<\; 1009 = U^{2,4}(\Z/12\Z; \mathbf{1}_B).
+\]
+\end{theorem}
+Structurally, $B$ carries a strong resonance along the order-$2$ subgroup $\{0,6\}$
+($d_{\mathbf{1}_B}(6) = 4 > 3 = \max_{x \neq 0} d_{\mathbf{1}_A}(x)$) to which both
+$U^2$ and $U^{2,3}$ are completely blind, illustrating precisely why higher $U^{2,r}$
+moments capture physical-space translate concentration beyond $U^2$.
+
+\FloatBarrier
+\section{Pillar 3: Pure-Integer Entropic \texorpdfstring{$U^4$}{U4} Core and \texorpdfstring{$p \ge 5$}{p >= 5} Cubic Integration}
+
+Green and Peluse \cite{GreenPeluse2026} establish a polynomial inverse theorem for
+$U^4(\F_p^n)$ using entropic conditioning arguments and integration of symmetric
+$3$-cocycles into classical cubic polynomials for primes $p \ge 5$. Pillar~3 formalizes
+both the log-free discrete entropic inequalities and the sharp characteristic threshold
+at $p=5$.
+
+\subsection{Log-Free Integer Negentropy Calculus}
+Define the multiplicative negentropy of a nonnegative integer count vector $c$ of
+length $n$ by $\mathcal{N}(c) := \prod_{i=0}^{n-1} c_i^{c_i}$ (with $0^0 = 1$), so
+$\log \mathcal{N}(c) = M \log M - M H(c/M)$ where $M = \sum_{i=0}^{n-1} c_i$.
+\begin{theorem}[Pure-Integer Log-Sum, Gibbs, Subadditivity, and Fiber Conditioning]
+\label{thm:entropic}
+Using zero logarithms, zero real numbers, and zero \code{Classical.choice}:
+\begin{enumerate}
+\item (\code{nat\_log\_sum\_ineq}) For all $n \in \N$ and $a,b : \N \to \N$,
+  $(\sum a_i)^{\sum a_i} \prod b_i^{a_i} \le (\sum b_i)^{\sum a_i} \mathcal{N}(a)$.
+\item (\code{negentropy\_gibbs\_lower}) $M^M \le n^M \mathcal{N}(c)$ (exact $H(X) \le \log n$).
+\item (\code{negentropy\_subadditivity}) For any joint table $J(x,y)$ with marginals
+  $m_X, m_Y$ and total $M > 0$, $\mathcal{N}(m_X)\,\mathcal{N}(m_Y) \le M^M \prod_x \mathcal{N}(J(x,\cdot))$
+  (exact $H(X,Y) \le H(X)+H(Y)$).
+\item (\code{green\_peluse\_deterministic\_fiber\_conditioning}) For any joint table $J(x,y)$
+  with total $M>0$, there exists an explicit fiber $y_0$ ($m_Y(y_0)>0$) satisfying
+  \[
+    \Bigl(\prod_y \mathcal{N}\bigl(J(\cdot,y)\bigr)\Bigr)^{m_Y(y_0)}
+    \bigl(m_Y(y_0)^{m_Y(y_0)}\bigr)^M
+    \;\le\;
+    \mathcal{N}(m_Y)^{m_Y(y_0)}\,\mathcal{N}\bigl(J(\cdot,y_0)\bigr)^M
+  \]
+  (exact $H(X \mid Y = y_0) \le H(X \mid Y)$), and fiberwise conditional subadditivity
+  holds across any third variable $Z$ (\code{green\_peluse\_cond\_indep\_entropy\_bound}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{All-Prime \texorpdfstring{$p \ge 5$}{p >= 5} Symmetric \texorpdfstring{$3$}{3}-Cocycle Integration vs.\ Char-\texorpdfstring{$2$/$3$}{2/3} Obstructions}
+\begin{theorem}[Sharp Characteristic Threshold at $p = 5$]
+\label{thm:cubic}
+The classical cubic integrability of symmetric $3$-cocycles exhibits a sharp threshold at $p=5$:
+\begin{enumerate}
+\item (\code{green\_peluse\_symmetric\_3cocycle\_integrates\_all\_p\_ge\_5}) For every
+  prime $p \ge 5$ and every symmetric trilinear form $T : V^3 \to \N$ modulo $p$
+  (\code{SymTrilinearMod p V}), constructing $6^{-1} \bmod p$ via our verified extended
+  Euclidean algorithm (\code{Core.inv6\_mod\_prime\_ge\_5}) gives a global cubic potential
+  $P(x) := (6^{-1} T(x,x,x)) \bmod p$ whose $3$rd discrete derivative satisfies
+  \begin{align*}
+    P(x+a+b+c)&+P(x+a)+P(x+b)+P(x+c) \\
+    &\equiv P(x+a+b)+P(x+a+c)+P(x+b+c) \\
+    &\qquad + P(x)+T(a,b,c) \pmod p
+  \end{align*}
+  identically for all $x,a,b,c \in V$.
+\item (\code{char2\_classical\_cubic\_obstruction}, \code{char3\_classical\_cubic\_obstruction})
+  For $p \in \{2,3\}$, every classical univariate cubic $P(x) = c_0 + c_1 x + c_2 x^2 + c_3 x^3 \bmod p$
+  satisfies $\Delta_1^3 P(0) \equiv 0 \pmod p$ identically ($p \mid 6$), so no classical
+  cubic integrates the nonzero symmetric $3$-cocycle $T(a,b,c) = a b c \bmod p$.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{thm:cubic} is paired with an explicit \code{REDUCTION\_ONLY} glue theorem
+(\code{green\_peluse\_u4\_polynomial\_inverse\_reduction}) connecting an upstream
+symmetric $3$-cocycle hypothesis directly to global classical cubic correlation.
+
+\FloatBarrier
+\section{Pillar 4: Triple-Crown Scope Gates (\texorpdfstring{$4\mathrm{a}$, $4\mathrm{b}$, $4\mathrm{c}$}{4a, 4b, 4c})}
+
+\subsection{Universal All-\texorpdfstring{$(B,k,w)$}{(B,k,w)} S\'ark\"ozy (\texorpdfstring{$4\mathrm{b}$}{4b}) Locality Obstruction}
+For base $B \ge 2$ and window width $w \ge 1$, define the length-$w$ contiguous base-$B$
+digit window of $x$ at position $\mathrm{pos}$ by
+$\mathrm{win}_{B,w}(x,\mathrm{pos}) := \lfloor x / B^{\mathrm{pos}} \rfloor \bmod B^w$.
+\begin{theorem}[Universal S\'ark\"ozy Digit-Locality Obstruction]
+\label{thm:sarkozy-loc}
+For every base $B \ge 2$, every window width $w \ge 1$, and every digit length
+$k \ge 2 w + 1$, no shift-invariant $w$-local digit rule $A \subseteq [0, B^k - 1]$
+admitting $a = B^w$ can be square-difference-free \cite{Sarkozy1978}
+(\code{sarkozy\_locality\_obstruction\_all\_B\_k\_w}). Specifically,
+$b = B^w + B^{2w} < B^k$ produces the exact same support of length-$w$ windows as
+$a = B^w$ (because the two nonzero digits sit at distance $w$, so no length-$w$
+window sees both), hence $b \in A$, while $b - a = B^{2w} = (B^w)^2$ is a nonzero square.
+\end{theorem}
+We also certify the concrete zero-axiom $B=4, k=8, w=2$ witnesses
+(\code{sarkozy\_locality\_witness\_B4\_k8\_w2}): $272 - 16 = 16^2$ with window inclusion
+on all $7$ positions, alongside the empirical collision $306 - 17 = 17^2$.
+
+\subsection{Behrend \texorpdfstring{$4\mathrm{c}$}{4c} Geometric-Grid Transfer, EHPS Optimum, and Powering Brackets}
+We prove a zero-Mathlib geometric-grid all-$N$ transfer lemma
+(\code{behrend\_geometric\_grid\_all\_N\_transfer}) eliminating hidden $O(1)$ slack
+between discrete construction scales, together with exact zero-axiom bounds for the
+two-band Elkin--Green--Wolf / EHPS construction \cite{Behrend1946,Elkin2011,GreenWolf2010}:
+\begin{theorem}[Exact EHPS Algebraic Optimum and Rational Powering Certificates]
+\label{thm:ehps}
+The following bounds hold unconditionally in pure integer arithmetic:
+\begin{enumerate}
+\item (\code{ehps\_two\_band\_exact\_algebraic\_optimum}) For the two-band EHPS density
+  $A(k) = \tfrac12 - \tfrac{1}{8k} - \tfrac{k}{12}$, every positive rational $k = p/q$
+  obeys the exact sum-of-squares identity
+  \[
+    (3 q^2 + 2 p^2)^2 - 24 p^2 q^2 \;=\; (3 q^2 - 2 p^2)^2 \;\ge\; 0,
+  \]
+  proving $A(p/q) \le \tfrac12 - \tfrac{1}{\sqrt{24}}$ unconditionally, with near-Pell
+  rational attainment $A(49/40) = 6959 / 23520$.
+\item (\code{ehps\_rational\_witness\_6959\_23520\_lt\_265099},
+  \code{adversarial\_ehps\_two\_sided\_bracket}) Via structurally recursive binary
+  exponentiation (\code{Core.fastPowFuel}),
+  \[
+    2^{351}\cdot 6959^{200} < 23520^{200}
+    \quad\text{and}\quad
+    23520^{901} < 2^{1583}\cdot 6959^{901},
+    \quad 1583 \cdot 200000^2 \le 901 \cdot 265099^2,
+  \]
+  certifying $2.649528 < C_{\mathrm{EHPS}}(6959/23520) = 2\sqrt{\log_2(23520/6959)} < 2.65099$.
+\item (\code{mixed\_even\_2d\_127\_448\_lt\_2697162}) For the Mixed-Even 2D rational
+  area $127/448$, $448^{1489} < 2^{2708}\cdot 127^{1489}$ and
+  $2708\cdot 2000000^2 \le 1489\cdot 2697162^2$, certifying $C < 2.697162$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 5: Unified Collatz--Wielandt Engine, Sub-\texorpdfstring{$2$}{2} Obstructions, and Escape}
+
+\begin{theorem}[Unified Integer Collatz--Wielandt Transfer Engine]
+\label{thm:cw}
+Let $m \in \N$, $M \in \N^{m \times m}$, $v \in \N^m$, and $P,Q \in \N$ satisfy
+$P v_i \le Q (M v)_i$ for all $0 \le i < m$. Then for every iterate $t \in \N$,
+both \code{collatz\_wielandt\_integer\_min\_ratio\_all\_t} and
+\code{collatz\_wielandt\_total\_mass\_lower\_all\_t} hold:
+\[
+  P^t v_i \le Q^t (M^t v)_i \quad (\forall i < m),
+  \qquad
+  P^t \sum_{i=0}^{m-1} v_i \le Q^t \sum_{i=0}^{m-1} (M^t v)_i.
+\]
+\end{theorem}
+Theorem~\ref{thm:cw} is concretely instantiated simultaneously across all three crowns
+(\code{triple\_crown\_collatz\_wielandt\_unified\_instantiation}): a $2\times 2$
+\code{4a} cap-block matrix ($\ge 2618/1000$), the $2\times 2$ \code{4b} Fibonacci
+carry automaton ($\ge 1618/1000$), and a $2\times 2$ \code{4c} shell matrix ($\ge 4236/1000$).
+
+\begin{theorem}[Sharp Rank-1 and Half-Capacity Sub-$2$ Obstructions and Escapes]
+\label{thm:sub2}
+The following obstructions and strict finite-dimensional escapes hold unconditionally:
+\begin{enumerate}
+\item (\code{rank1\_matPowVec\_exact}, \code{matrix\_half\_rank\_sub2\_obstruction})
+  Every rank-$1$ transfer matrix $M_{i,j} = u_i w_j$ satisfies
+  $(M^{t+1} v)_i = u_i (\operatorname{tr} M)^t \langle w, v\rangle$; if
+  $2(\operatorname{tr} M)^2 \le S^2$ ($\lambda \le 2^{-1/2}$), then
+  $2^t (\sum_i (M^{t+1} v)_i)^2 \le S^{2t} (\sum_i u_i \cdot \langle w,v\rangle)^2$
+  for all $t \ge 0$, proving no rank-$1$ operator with normalized trace $\le 1/\sqrt{2}$
+  can cross the $2\lambda^2 > 1$ ($C_{4\mathrm{c}}<2$) threshold. Likewise, any matrix
+  with all row sums $\le S/2$ obeys $2^t (M^t v)_i \le S^t \max_j v_j$ for all $t$.
+\item (\code{even\_radix\_carry\_free\_max\_shell},
+  \code{even\_radix\_carry\_coupled\_strict\_gain\_witness}) While any carry-free
+  subset of $\{0,\dots,m-1\}^d$ in even radix $B=2m$ has at most $m^d$ elements,
+  in base $B=4, d=2$ ($N=16$) the carry-coupled $3$-AP-free set
+  $\{0,1,3,4,9,10,12,13\}$ has cardinality $8 > (4/2)^2 = 4$ (a strict $2\times$ escape).
+\item (\code{correlated\_cap\_graph\_beats\_product\_ceiling}) Exhaustive verification
+  over all $2^9 = 512$ subsets of $\F_3^2$ (via \code{allPow2 9 0}) proves
+  $r_3(\F_3^2) \le 4$, capping every product cap $C_1 \times C_2 \subseteq \F_3^1 \times \F_3^2$
+  at $2 \cdot 4 = 8$, whereas the correlated paraboloid cap
+  $\{(x,y,(x^2+y^2)\bmod 3) : x,y \in \F_3\} \subset \F_3^3$ is cap-free of size $9 > 8$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Verification Architecture, Controls, and Reproducibility}
+
+Every file in \code{Wave9Crowns} builds under Lean~4.36.0 (\code{leanprover/lean4:v4.36.0})
+with zero external dependencies, \code{autoImplicit = false}, and
+\code{warningAsError = true}. Verification executes five independent gates:
+\begin{enumerate}
+\item \textbf{Default build \& Palomar parity:} \code{lake build} compiles all 24 jobs
+  (\code{Wave9Crowns}, \code{Solution}, \code{VerifyAxioms}) with zero warnings;
+  running Lean on \code{Challenge.lean} (with warnings non-fatal for its six
+  intentional \code{sorry} targets) verifies every isolated Palomar signature matches
+  \code{Solution.lean} verbatim.
+\item \textbf{Axiom audit:} \code{VerifyAxioms.lean} audits 64 exported declarations
+  strictly within \code{\{propext, Classical.choice, Quot.sound\}},
+  including 47 choice-free declarations and 8 zero-axiom declarations, with zero
+  \code{sorryAx}, zero \code{Lean.ofReduceBool}, zero \code{Lean.trustCompiler},
+  and zero custom axioms.
+\item \textbf{Independent kernel checker:} \code{lake env leanchecker --fresh Wave9Crowns}
+  and \code{lake env leanchecker --fresh Solution} independently re-typecheck every
+  exported proof term from scratch.
+\item \textbf{AST-audited zero-float Python oracle \& negative tamper tests:}
+  \code{scripts/verify\_wave9\_crowns.py --with-lean} audits its own AST for zero
+  \code{float} constants and zero \code{ast.Div} nodes, independently re-verifies all
+  combinatorial witnesses and duals in pure \code{int} arithmetic, scans all production
+  \code{.lean} files for forbidden tokens, checks \code{verify\_axioms\_output.txt},
+  and confirms the live Lean~4.36.0 kernel rejects synthetic \code{sorry} and
+  \code{1 = 2} tamper inputs with non-zero exit codes.
+\item \textbf{Non-vacuity \& adversarial controls:} \code{GrandBridgeAndControls.lean}
+  constructs explicit instances of every abstract hypothesis bundle (e.g., primes $5,7$,
+  \code{symTrilinearF5}, and the $B=4, k=5, w=2$ local rule) and verifies sharpness
+  boundaries ($D=3\to 4$, $D=8\to 9$, $k=4$ $D=3\to 4$, and two-sided EHPS brackets).
+\end{enumerate}
+
+\FloatBarrier
+{\sloppy
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,44 @@
+name: Wave-9 Zero-Mathlib Lean 4.36.0 & Oracle CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '\r\n' < lean-toolchain)"
+
+      - name: Build all Lean 4.36.0 targets (warningAsError = true)
+        run: lake build
+
+      - name: Verify axioms output matches committed receipt
+        run: |
+          lake env lean -DwarningAsError=true VerifyAxioms.lean > /tmp/ci_axioms.txt
+          diff -u audit_artifacts/verify_axioms_output.txt /tmp/ci_axioms.txt
+
+      - name: Run independent fresh kernel checker (leanchecker --fresh)
+        run: |
+          lake env leanchecker --fresh Wave9Crowns
+          lake env leanchecker --fresh Solution
+
+      - name: Typecheck isolated Palomar Challenge targets
+        run: lake env lean -DwarningAsError=false Challenge.lean
+
+      - name: Run AST-audited zero-float Python oracle & live Lean negative tamper tests
+        run: python3 scripts/verify_wave9_crowns.py --with-lean
+
+      - name: Verify README verbatim axioms block has zero drift
+        run: python3 scripts/check_readme_axioms.py
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256
